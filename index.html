@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Echoes of Silence</title>
+<meta name="description" content="An anonymous, human-to-human space for people who feel lonely. No bots. Just someone who listens.">
+<meta name="theme-color" content="#0F1326">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap">
+<style>
+:root{--bg:#0F1326;--surface:#151A33;--card:#181D36;--line:#2A3152;--text:#EAEEF7;--muted:#AAB3CB;--accent:#9CC7D6;--warm:#F2C9A5}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter','Noto Sans Devanagari',system-ui,sans-serif;font-size:17px;line-height:1.6}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+.serif{font-family:'Fraunces',serif}
+.hi{font-family:'Noto Sans Devanagari',sans-serif}
+.muted{color:var(--muted)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+.btn{display:inline-block;padding:16px 32px;background:var(--accent);color:var(--bg);border:0;border-radius:999px;font-family:inherit;font-weight:600;font-size:17px;line-height:1.2;cursor:pointer;text-decoration:none;min-height:48px}
+.btn:hover{background:#C4E2EC}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid #3A4372}
+.btn.ghost:hover{background:#1B2142}
+.btn.small{padding:10px 18px;font-size:15px;min-height:44px}
+input[type=text]{width:100%;background:var(--bg);border:1px solid #3A4372;color:var(--text);padding:14px 16px;border-radius:14px;font-family:inherit;font-size:16px;min-height:48px}
+label{display:block}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent)}
+.screen{min-height:100vh;min-height:100dvh}
+
+/* header + hero */
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:28px;padding-bottom:28px}
+.brand{font-family:'Fraunces',serif;font-size:22px;font-weight:600}
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding-top:clamp(40px,7vw,96px);padding-bottom:clamp(56px,8vw,112px)}
+.hero .copy{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.hero h1{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(40px,6.4vw,68px);line-height:1.08;letter-spacing:-.5px}
+.hero .art{flex:1 1 280px;min-width:0;display:flex;justify-content:center}
+.hero .art svg{width:100%;max-width:400px;height:auto}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.band{background:var(--surface);border-top:1px solid #232A4D;border-bottom:1px solid #232A4D}
+.section{padding-top:clamp(56px,8vw,96px);padding-bottom:clamp(56px,8vw,96px);display:flex;flex-direction:column;gap:40px}
+.section h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(30px,4.4vw,44px);line-height:1.15}
+.cards{display:flex;flex-wrap:wrap;gap:24px}
+.card{flex:1 1 280px;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px}
+.card .n{font-family:'Fraunces',serif;font-size:40px;color:var(--warm);line-height:1}
+.card h3{font-size:21px;font-weight:600}
+.promise{flex:1 1 280px;min-width:0;border-top:2px solid var(--accent);padding-top:20px;display:flex;flex-direction:column;gap:8px}
+.promise h3{font-size:20px;font-weight:600}
+.safety{border:1px solid var(--warm);border-radius:24px;padding:clamp(24px,4vw,44px);display:flex;flex-wrap:wrap;gap:32px;align-items:center;background:#171B33}
+.safety h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(26px,3.6vw,34px);line-height:1.2;color:var(--warm)}
+.num{background:var(--bg);border-radius:16px;padding:20px 24px}
+.num b{display:block;font-family:'Fraunces',serif;font-weight:400;font-size:34px;line-height:1.2}
+footer{padding-top:32px;padding-bottom:40px;font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+
+/* join + waiting */
+.center{max-width:560px;margin:0 auto;padding:32px clamp(20px,5vw,32px) 56px;display:flex;flex-direction:column;gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,4vw,36px);display:flex;flex-direction:column;gap:18px}
+.panel h2{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(28px,5vw,36px);line-height:1.2}
+.rules{margin:0;padding-left:20px;color:var(--muted);font-size:15px}
+.rules li{margin:4px 0}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--muted)}
+.check input{margin-top:5px;width:20px;height:20px;flex:none}
+.err{color:#F4A8A8;font-size:14px}
+.rings{display:flex;justify-content:center;padding:16px 0}
+.rings svg{width:200px;height:200px}
+@keyframes pulse{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.pulse{transform-origin:100px 100px;animation:pulse 3s ease-out infinite}
+.pulse.b{animation-delay:1s}.pulse.c{animation-delay:2s}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none;opacity:.4}}
+
+/* chat */
+#chat{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:760px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.chead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+.chead .who{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.chead .who b{font-size:18px;overflow-wrap:anywhere}
+.chead .who span{font-size:13px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.note{padding:10px 16px;font-size:14px;color:var(--muted);text-align:center;border-bottom:1px solid #20274A}
+.crisis{padding:14px 16px;background:#2A2230;border-bottom:1px solid var(--warm);color:#F6DCC4;font-size:15px;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.crisis button{background:none;border:0;color:#F6DCC4;font-size:20px;cursor:pointer;min-width:44px;min-height:44px;line-height:1}
+.pbanner{padding:14px 16px;background:#1D2347;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+#messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:10px 14px;border-radius:18px;overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:#2B4B5A;border-bottom-right-radius:6px}
+.msg.them{align-self:flex-start;background:#232A4D;border-bottom-left-radius:6px}
+.empty{margin:auto;text-align:center;color:var(--muted);font-size:15px;max-width:300px}
+#composer{display:flex;gap:10px;padding:12px;border-top:1px solid var(--line);background:var(--surface)}
+#composer input{flex:1}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:20px;padding:24px;max-width:420px;width:calc(100% - 40px)}
+dialog::backdrop{background:rgba(5,8,20,.7)}
+dialog form{display:flex;flex-direction:column;gap:12px}
+dialog h3{font-family:'Fraunces',serif;font-weight:400;font-size:24px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#EAEEF7;color:#0F1326;padding:12px 20px;border-radius:999px;font-size:15px;font-weight:500;max-width:calc(100% - 40px);text-align:center;z-index:10}
+</style>
+</head>
+<body>
+
+<!-- ============ HOME ============ -->
+<main id="home" class="screen">
+  <div class="wrap top">
+    <div class="brand">Echoes of Silence</div>
+    <button class="btn ghost small" data-go="join">Join · <span class="hi">जुड़िए</span></button>
+  </div>
+
+  <div class="wrap hero">
+    <div class="copy">
+      <div class="eyebrow">Real people · Anonymous · Kind</div>
+      <h1>You don't have to carry it alone.</h1>
+      <div class="hi" style="font-size:clamp(22px,3vw,30px);line-height:1.45;color:#C9D1E4" lang="hi">आपको सब कुछ अकेले नहीं सहना है।</div>
+      <p class="muted" style="max-width:540px;font-size:18px">Share what's weighing on you with a real person, without revealing who you are. No bots. No judgement. Just someone who listens.</p>
+      <p class="muted hi" lang="hi" style="max-width:540px">अपनी पहचान बताए बिना, किसी असली इंसान से अपने दिल की बात कहिए। कोई बॉट नहीं। कोई जजमेंट नहीं।</p>
+      <div class="row" style="margin-top:8px">
+        <button class="btn" data-go="join">Join the circle · <span class="hi">जुड़िए</span></button>
+        <a href="#how" style="color:#C9D1E4;font-weight:500">See how it works</a>
+      </div>
+    </div>
+    <div class="art">
+      <svg aria-hidden="true" viewBox="0 0 400 400">
+        <circle cx="200" cy="200" r="190" fill="none" stroke="#9CC7D6" stroke-opacity=".14" stroke-width="1.5"/>
+        <circle cx="200" cy="200" r="145" fill="none" stroke="#9CC7D6" stroke-opacity=".26" stroke-width="1.5"/>
+        <circle cx="200" cy="200" r="100" fill="none" stroke="#9CC7D6" stroke-opacity=".42" stroke-width="1.5"/>
+        <circle cx="200" cy="200" r="56" fill="none" stroke="#9CC7D6" stroke-opacity=".65" stroke-width="1.5"/>
+        <circle cx="200" cy="200" r="16" fill="#F2C9A5"/>
+      </svg>
+    </div>
+  </div>
+
+  <div id="how" class="band">
+    <div class="wrap section">
+      <div>
+        <h2>How it works</h2>
+        <div class="muted hi" lang="hi" style="font-size:20px">यह कैसे काम करता है</div>
+      </div>
+      <div class="cards">
+        <div class="card"><div class="n">1</div><h3>Come as you are</h3><div class="hi" lang="hi" style="font-weight:600;color:#C9D1E4">जैसे हैं, वैसे आइए</div><p class="muted">Pick a nickname. No real name, no phone number, no photo.</p><p class="muted hi" lang="hi">एक उपनाम चुनिए। असली नाम, फ़ोन नंबर या फ़ोटो की ज़रूरत नहीं।</p></div>
+        <div class="card"><div class="n">2</div><h3>Meet a real listener</h3><div class="hi" lang="hi" style="font-weight:600;color:#C9D1E4">एक असली इंसान से मिलिए</div><p class="muted">We connect you with another person who is here to listen, and to be heard too.</p><p class="muted hi" lang="hi">हम आपको ऐसे इंसान से जोड़ते हैं जो सुनने और सुने जाने, दोनों के लिए यहाँ है।</p></div>
+        <div class="card"><div class="n">3</div><h3>Say what feels heavy</h3><div class="hi" lang="hi" style="font-weight:600;color:#C9D1E4">जो भारी लगे, कह दीजिए</div><p class="muted">Talk at your own pace. You can leave any time, no questions asked.</p><p class="muted hi" lang="hi">अपनी रफ़्तार से बात कीजिए। जब चाहें जा सकते हैं, कोई सवाल नहीं।</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap section">
+    <div>
+      <h2>Our promises</h2>
+      <div class="muted hi" lang="hi" style="font-size:20px">हमारे वादे</div>
+    </div>
+    <div class="cards" style="gap:40px">
+      <div class="promise"><h3>Real people, no bots</h3><div class="hi" lang="hi" style="font-weight:600;color:#C9D1E4">असली लोग, कोई बॉट नहीं</div><p class="muted">Every voice here belongs to a human who understands what loneliness feels like.</p></div>
+      <div class="promise"><h3>Anonymous by design</h3><div class="hi" lang="hi" style="font-weight:600;color:#C9D1E4">पहचान छिपी रहती है</div><p class="muted">We never ask for your real name. Please keep personal details private, for your safety.</p></div>
+      <div class="promise"><h3>Kind and moderated</h3><div class="hi" lang="hi" style="font-weight:600;color:#C9D1E4">दयालु और निगरानी में</div><p class="muted">Anyone can report or block. Unkind behaviour is removed. This space stays safe.</p></div>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-bottom:clamp(56px,8vw,96px)">
+    <div class="safety">
+      <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:10px">
+        <h2>If you are in crisis, please reach out now.</h2>
+        <div class="hi" lang="hi" style="font-size:19px;color:#E3C3A6">अगर आप संकट में हैं, तो अभी संपर्क करें।</div>
+        <p class="muted">Echoes of Silence is a place to be heard. It is not a replacement for professional help.</p>
+        <p class="muted hi" lang="hi">Echoes of Silence अपनी बात कहने की जगह है, पेशेवर मदद का विकल्प नहीं।</p>
+      </div>
+      <div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:16px">
+        <div class="num"><span class="muted" style="font-size:14px">Tele-MANAS (free, 24×7)</span><b><a href="tel:14416" style="color:inherit;text-decoration:none">14416</a></b></div>
+        <div class="num"><span class="muted" style="font-size:14px">Emergency · <span class="hi" lang="hi">आपातकाल</span></span><b><a href="tel:112" style="color:inherit;text-decoration:none">112</a></b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap" style="max-width:760px;padding-top:clamp(64px,9vw,112px);padding-bottom:clamp(64px,9vw,112px);display:flex;flex-direction:column;gap:20px;align-items:center;text-align:center">
+      <h2 class="serif" style="font-weight:400;font-size:clamp(32px,5vw,50px);line-height:1.12">Someone is ready to listen.</h2>
+      <div class="hi" lang="hi" style="font-size:clamp(20px,2.6vw,26px);color:#C9D1E4">कोई सुनने के लिए तैयार है।</div>
+      <p class="muted" style="max-width:520px">Free to join. 18 and over. Choose a nickname and begin whenever you feel ready.</p>
+      <button class="btn" data-go="join" style="margin-top:12px;padding:18px 40px;font-size:18px">Join the circle · <span class="hi">जुड़िए</span></button>
+    </div>
+  </div>
+
+  <footer class="wrap">
+    <div>© Echoes of Silence</div>
+    <div>Be kind · Keep it private · Real people only · <span class="hi" lang="hi">दयालु रहें, निजता रखें</span></div>
+  </footer>
+</main>
+
+<!-- ============ JOIN ============ -->
+<main id="join" class="screen" hidden>
+  <div class="center">
+    <button class="btn ghost small" data-go="home" style="align-self:flex-start">← Back</button>
+    <form id="joinForm" class="panel" novalidate>
+      <h2>Choose a nickname</h2>
+      <div class="muted hi" lang="hi">एक उपनाम चुनिए (असली नाम नहीं)</div>
+      <div>
+        <label for="nick" class="muted" style="font-size:15px;margin-bottom:6px">Nickname · 2 to 20 letters</label>
+        <input id="nick" type="text" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. Moonlight">
+        <p id="nickErr" class="err" hidden style="margin-top:6px">Please use 2 to 20 letters or numbers.</p>
+      </div>
+      <ul class="rules">
+        <li>Never share your real name, number, address or social media.</li>
+        <li>Be kind. Harassment ends the chat and gets you blocked.</li>
+        <li>Chats are stored so that reports can be reviewed.</li>
+        <li>You can leave, report or block at any moment.</li>
+      </ul>
+      <label class="check"><input id="agree" type="checkbox"><span>I am 18 or older and I agree to these rules. <span class="hi" lang="hi">मैं 18+ हूँ और नियम मानता/मानती हूँ।</span></span></label>
+      <p id="agreeErr" class="err" hidden>Please tick the box to continue.</p>
+      <button class="btn" type="submit">Find someone to talk to</button>
+    </form>
+  </div>
+</main>
+
+<!-- ============ WAITING ============ -->
+<main id="waiting" class="screen" hidden>
+  <div class="center" style="text-align:center;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh">
+    <div class="rings" aria-hidden="true">
+      <svg viewBox="0 0 200 200">
+        <circle class="pulse" cx="100" cy="100" r="70" fill="none" stroke="#9CC7D6" stroke-width="2"/>
+        <circle class="pulse b" cx="100" cy="100" r="70" fill="none" stroke="#9CC7D6" stroke-width="2"/>
+        <circle class="pulse c" cx="100" cy="100" r="70" fill="none" stroke="#9CC7D6" stroke-width="2"/>
+        <circle cx="100" cy="100" r="12" fill="#F2C9A5"/>
+      </svg>
+    </div>
+    <h2 class="serif" style="font-weight:400;font-size:clamp(26px,5vw,34px)" role="status">Finding someone who wants to talk…</h2>
+    <p class="hi muted" lang="hi">कोई ढूँढ रहे हैं जो बात करना चाहता हो…</p>
+    <p class="muted" style="font-size:15px;max-width:380px">This can take a little while if nobody else is online. Please keep this screen open. Sharing the site with a friend helps.</p>
+    <button id="cancelSearch" class="btn ghost">Cancel</button>
+  </div>
+</main>
+
+<!-- ============ CHAT ============ -->
+<main id="chat" class="screen" hidden>
+  <div class="chead">
+    <div class="who"><span>You are talking with</span><b id="partnerName">…</b></div>
+    <div class="actions">
+      <button id="reportBtn" class="btn ghost small">Report</button>
+      <button id="blockBtn" class="btn ghost small">Block</button>
+      <button id="leaveBtn" class="btn ghost small">Leave</button>
+    </div>
+  </div>
+  <div class="note">Be kind. Don't share personal details. · <span class="hi" lang="hi">निजी जानकारी साझा न करें।</span></div>
+  <div id="crisis" class="crisis" hidden role="alert">
+    <div>You matter. If you are thinking of hurting yourself, please call <b><a href="tel:14416" style="color:inherit">Tele-MANAS 14416</a></b> (free, 24×7), or <b><a href="tel:112" style="color:inherit">112</a></b> in an emergency. <span class="hi" lang="hi">आप अकेले नहीं हैं, कृपया अभी 14416 पर कॉल करें।</span></div>
+    <button id="crisisClose" aria-label="Dismiss">✕</button>
+  </div>
+  <div id="pbanner" class="pbanner" hidden>
+    <span><b id="pbName">They</b> left the chat.</span>
+    <span class="actions"><button id="findNew" class="btn small">Find someone new</button><button id="goHome" class="btn ghost small">Home</button></span>
+  </div>
+  <div id="messages" role="log" aria-live="polite"></div>
+  <form id="composer" autocomplete="off">
+    <input id="msgInput" type="text" maxlength="1000" placeholder="Write something…" aria-label="Message" enterkeyhint="send">
+    <button class="btn" type="submit">Send</button>
+  </form>
+</main>
+
+<dialog id="reportDlg">
+  <form id="reportForm" method="dialog">
+    <h3>Report this person</h3>
+    <p class="muted" style="font-size:15px">They will be blocked and the chat will end. Pick a reason:</p>
+    <button class="btn ghost" value="harassment">Harassment or abuse</button>
+    <button class="btn ghost" value="inappropriate">Sexual or inappropriate</button>
+    <button class="btn ghost" value="personal-info">Asking for personal details</button>
+    <button class="btn ghost" value="spam">Spam or selling</button>
+    <button class="btn ghost" value="cancel" style="border-color:transparent">Cancel</button>
+  </form>
+</dialog>
+
+<div id="toast" role="status" hidden></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore, doc, setDoc, updateDoc, deleteDoc, collection, addDoc, query,
+  orderBy, limit, onSnapshot, runTransaction, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCim2z0SpxyhiKw3LdAeg9K_xoS0XfEoC8",
+  authDomain: "echoes-of-silence-9f35b.firebaseapp.com",
+  projectId: "echoes-of-silence-9f35b",
+  storageBucket: "echoes-of-silence-9f35b.firebasestorage.app",
+  messagingSenderId: "283381382738",
+  appId: "1:283381382738:web:d2592d086be0737c9ee98b"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+/* ---------- small helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const SCREENS = ['home', 'join', 'waiting', 'chat'];
+function show(name) {
+  for (const s of SCREENS) $(s).hidden = s !== name;
+  window.scrollTo(0, 0);
+}
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => { t.hidden = true; }, 3800);
+}
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+};
+let blocked = new Set();
+try { blocked = new Set(JSON.parse(store.get('eos_blocked', '[]'))); } catch (e) { blocked = new Set(); }
+function saveBlocked() { store.set('eos_blocked', JSON.stringify([...blocked])); }
+
+/* ---------- state ---------- */
+let me = null;
+let nick = store.get('eos_nick', '');
+let searching = false;
+let matching = false;
+let myTs = 0;
+let unsubMine = null, unsubScan = null, beatTimer = null;
+let chatId = null, partnerUid = null, partnerNick = 'Someone', ended = false;
+let chatUnsub = null, msgUnsub = null;
+
+async function ensureAuth() {
+  if (auth.currentUser) return auth.currentUser.uid;
+  const cred = await signInAnonymously(auth);
+  return cred.user.uid;
+}
+
+/* ---------- navigation ---------- */
+document.querySelectorAll('[data-go]').forEach((b) =>
+  b.addEventListener('click', () => {
+    const to = b.getAttribute('data-go');
+    if (to === 'join') $('nick').value = nick;
+    show(to);
+  })
+);
+
+/* ---------- join ---------- */
+$('joinForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const n = $('nick').value.trim();
+  const okNick = /^[\p{L}\p{M}\p{N} _.-]{2,20}$/u.test(n);
+  $('nickErr').hidden = okNick;
+  $('agreeErr').hidden = $('agree').checked;
+  if (!okNick || !$('agree').checked) return;
+  nick = n;
+  store.set('eos_nick', n);
+  startSearch();
+});
+
+/* ---------- matching ---------- */
+async function startSearch() {
+  if (searching) return;
+  searching = true;
+  show('waiting');
+  try {
+    me = await ensureAuth();
+    myTs = Date.now();
+    const myRef = doc(db, 'waiting', me);
+    await setDoc(myRef, { uid: me, nick, ts: myTs, beat: Date.now(), chatId: null });
+    if (!searching) { deleteDoc(myRef).catch(() => {}); return; }
+
+    unsubMine = onSnapshot(myRef, (s) => {
+      const d = s.data();
+      if (d && d.chatId) openChat(d.chatId);
+    });
+    beatTimer = setInterval(() => {
+      updateDoc(myRef, { beat: Date.now() }).catch(() => {});
+    }, 10000);
+    unsubScan = onSnapshot(query(collection(db, 'waiting'), limit(30)), (snap) => tryMatch(snap));
+  } catch (err) {
+    console.error(err);
+    stopSearch();
+    toast('Could not connect. Please check your internet and try again.');
+    show('home');
+  }
+}
+
+function stopSearch() {
+  searching = false;
+  if (unsubMine) { unsubMine(); unsubMine = null; }
+  if (unsubScan) { unsubScan(); unsubScan = null; }
+  if (beatTimer) { clearInterval(beatTimer); beatTimer = null; }
+}
+
+async function cancelSearch() {
+  stopSearch();
+  if (me) { try { await deleteDoc(doc(db, 'waiting', me)); } catch (e) { /* ignore */ } }
+  show('home');
+}
+$('cancelSearch').addEventListener('click', cancelSearch);
+
+// Only the NEWER person starts the match with an OLDER waiting person,
+// so two people never try to match each other at the same time.
+async function tryMatch(snap) {
+  if (!searching || matching || !me) return;
+  const now = Date.now();
+  const older = snap.docs
+    .map((d) => d.data())
+    .filter((c) => c.uid && c.uid !== me && !c.chatId && now - (c.beat || 0) < 30000 && !blocked.has(c.uid))
+    .filter((c) => c.ts < myTs || (c.ts === myTs && c.uid < me))
+    .sort((a, b) => a.ts - b.ts);
+  for (const c of older) {
+    matching = true;
+    const ok = await attemptMatch(c);
+    matching = false;
+    if (ok || !searching) return;
+  }
+}
+
+async function attemptMatch(c) {
+  const newChatId = doc(collection(db, 'chats')).id;
+  const myRef = doc(db, 'waiting', me);
+  const theirRef = doc(db, 'waiting', c.uid);
+  try {
+    await runTransaction(db, async (tx) => {
+      const [mine, theirs] = await Promise.all([tx.get(myRef), tx.get(theirRef)]);
+      if (!mine.exists() || mine.data().chatId) throw new Error('already-matched');
+      if (!theirs.exists() || theirs.data().chatId) throw new Error('taken');
+      tx.update(theirRef, { chatId: newChatId });
+      tx.set(doc(db, 'chats', newChatId), {
+        members: [c.uid, me],
+        nicks: { [c.uid]: c.nick, [me]: nick },
+        ended: false,
+        createdAt: serverTimestamp()
+      });
+      tx.update(myRef, { chatId: newChatId });
+    });
+    return true;
+  } catch (err) {
+    return false;
+  }
+}
+
+/* ---------- chat ---------- */
+function openChat(id) {
+  if (chatId) return;
+  chatId = id;
+  stopSearch();
+  deleteDoc(doc(db, 'waiting', me)).catch(() => {});
+  ended = false;
+  $('messages').replaceChildren();
+  $('crisis').hidden = true;
+  $('pbanner').hidden = true;
+  $('composer').hidden = false;
+  show('chat');
+
+  chatUnsub = onSnapshot(doc(db, 'chats', id), onChat, (err) => {
+    console.error(err);
+    toast('Could not open the chat. Please try again.');
+    resetChat();
+    show('home');
+  });
+  msgUnsub = onSnapshot(
+    query(collection(db, 'chats', id, 'messages'), orderBy('createdAt'), limit(500)),
+    onMessages,
+    (err) => console.error(err)
+  );
+}
+
+function onChat(snap) {
+  if (!snap.exists()) return;
+  const d = snap.data();
+  partnerUid = (d.members || []).find((u) => u !== me) || null;
+  partnerNick = (d.nicks && d.nicks[partnerUid]) || 'Someone';
+  $('partnerName').textContent = partnerNick;
+  if (partnerUid && blocked.has(partnerUid) && !d.ended) { endChat(); return; }
+  setEnded(!!d.ended, d.endedBy);
+}
+
+function setEnded(v, by) {
+  ended = v;
+  $('composer').hidden = v;
+  $('pbanner').hidden = !(v && by !== me);
+  $('pbName').textContent = partnerNick;
+}
+
+function onMessages(snap) {
+  const box = $('messages');
+  const nearBottom = box.scrollHeight - box.scrollTop - box.clientHeight < 90;
+  const nodes = snap.docs.map((d) => {
+    const m = d.data({ serverTimestamps: 'estimate' });
+    const el = document.createElement('div');
+    el.className = 'msg ' + (m.from === me ? 'me' : 'them');
+    el.textContent = m.text;
+    return el;
+  });
+  if (!nodes.length) {
+    const e = document.createElement('div');
+    e.className = 'empty';
+    e.textContent = 'Say hello. Take your time. There is no hurry here.';
+    nodes.push(e);
+  }
+  box.replaceChildren(...nodes);
+  if (nearBottom || snap.docs.length <= 1) box.scrollTop = box.scrollHeight;
+}
+
+const CRISIS = /\b(suicide|suicidal|kill myself|killing myself|end my life|want to die|wanna die|self[- ]?harm|hurt myself|marna chahta|marna chahti|mar jana chahta|mar jana chahti)\b|आत्महत्या|मरना चाहत|जान दे|खुद को खत्म|जीना नहीं/i;
+
+$('composer').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const input = $('msgInput');
+  const text = input.value.trim();
+  if (!text || !chatId || ended) return;
+  input.value = '';
+  input.focus();
+  if (CRISIS.test(text)) $('crisis').hidden = false;
+  addDoc(collection(db, 'chats', chatId, 'messages'), {
+    from: me,
+    text: text.slice(0, 1000),
+    createdAt: serverTimestamp()
+  }).catch((err) => { console.error(err); toast('Message not sent. Please try again.'); });
+});
+$('crisisClose').addEventListener('click', () => { $('crisis').hidden = true; });
+
+function resetChat() {
+  if (chatUnsub) { chatUnsub(); chatUnsub = null; }
+  if (msgUnsub) { msgUnsub(); msgUnsub = null; }
+  chatId = null; partnerUid = null; ended = false;
+}
+
+async function endChat() {
+  const id = chatId;
+  const wasEnded = ended;
+  resetChat();
+  if (id && !wasEnded) {
+    try { await updateDoc(doc(db, 'chats', id), { ended: true, endedBy: me }); } catch (e) { /* ignore */ }
+  }
+  show('home');
+}
+
+$('leaveBtn').addEventListener('click', () => {
+  if (ended || confirm('Leave this chat?')) endChat();
+});
+$('goHome').addEventListener('click', () => { resetChat(); show('home'); });
+$('findNew').addEventListener('click', () => { resetChat(); startSearch(); });
+
+$('blockBtn').addEventListener('click', () => {
+  if (!partnerUid) return;
+  if (!confirm('Block this person and leave the chat?')) return;
+  blocked.add(partnerUid);
+  saveBlocked();
+  endChat();
+  toast('Blocked. You will not be matched with them again on this device.');
+});
+
+$('reportBtn').addEventListener('click', () => $('reportDlg').showModal());
+$('reportForm').addEventListener('submit', async (e) => {
+  const reason = e.submitter && e.submitter.value;
+  if (!reason || reason === 'cancel') return;
+  const reported = partnerUid;
+  const id = chatId;
+  if (reported) {
+    blocked.add(reported);
+    saveBlocked();
+    try {
+      await addDoc(collection(db, 'reports'), {
+        chatId: id, reporter: me, reported, reason, createdAt: serverTimestamp()
+      });
+    } catch (err) { console.error(err); }
+  }
+  endChat();
+  toast('Thank you. The person is blocked and your report was sent.');
+});
+
+/* ---------- tidy up when the tab closes ---------- */
+window.addEventListener('pagehide', () => {
+  if (searching && me) deleteDoc(doc(db, 'waiting', me)).catch(() => {});
+});
+</script>
+</body>
+</html>
